@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL 2026 - Polls, Squads & News</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f7f7f7; margin:0; padding:20px; }
+h2 { margin-top:40px; }
+.poll, .news, .highlights { background: #fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); margin-bottom:30px; }
+.poll-results { margin-top:10px; font-weight:bold; }
+.team-squad { display:flex; flex-wrap:wrap; gap:20px; margin-bottom:40px; }
+.team-squad div { text-align:center; }
+.team-squad img { width:80px; height:80px; border-radius:50%; object-fit:cover; }
+.news-item, .highlight-item { margin-bottom:15px; }
+</style>
+</head>
+<body>
+
+<!-- =================== First Poll =================== -->
+<section class="poll">
+  <h2>Who will win the first IPL 2026 match?</h2>
+  <form id="pollForm1">
+    <label>
+      <input type="radio" name="team" value="RCB">
+      <img src="placeholder-logo.png" alt="RCB Logo"> Royal Challengers Bengaluru
+    </label><br>
+    <label>
+      <input type="radio" name="team" value="SRH">
+      <img src="placeholder-logo.png" alt="SRH Logo"> Sunrisers Hyderabad
+    </label><br><br>
+    <button type="button" onclick="submitPoll1()">Vote</button>
+  </form>
+  <div class="poll-results">
+    RCB: <span id="rcbPercent">0%</span><br>
+    SRH: <span id="srhPercent">0%</span>
+  </div>
+</section>
+
+<!-- =================== Second Poll =================== -->
+<section class="poll">
+  <h2>Will Virat Kohli break his 973-run IPL season record in 2026?</h2>
+  <form id="pollForm2">
+    <label><input type="radio" name="virat" value="Yes"> Yes</label><br>
+    <label><input type="radio" name="virat" value="No"> No</label><br><br>
+    <button type="button" onclick="submitPoll2()">Vote</button>
+  </form>
+  <div class="poll-results">
+    Yes: <span id="yesPercent">0%</span><br>
+    No: <span id="noPercent">0%</span>
+  </div>
+</section>
+
+<!-- =================== Extra Polls =================== -->
+<section class="poll">
+  <h2>Who will score the most runs in Match 1?</h2>
+  <form id="pollForm3">
+    <label><input type="radio" name="runs" value="RCB Player"> RCB Player</label><br>
+    <label><input type="radio" name="runs" value="SRH Player"> SRH Player</label><br><br>
+    <button type="button" onclick="submitPoll3()">Vote</button>
+  </form>
+  <div class="poll-results">
+    RCB Player: <span id="runsRCB">0%</span><br>
+    SRH Player: <span id="runsSRH">0%</span>
+  </div>
+</section>
+
+<section class="poll">
+  <h2>Who will take the most wickets in Match 1?</h2>
+  <form id="pollForm4">
+    <label><input type="radio" name="wickets" value="RCB Bowler"> RCB Bowler</label><br>
+    <label><input type="radio" name="wickets" value="SRH Bowler"> SRH Bowler</label><br><br>
+    <button type="button" onclick="submitPoll4()">Vote</button>
+  </form>
+  <div class="poll-results">
+    RCB Bowler: <span id="wicketsRCB">0%</span><br>
+    SRH Bowler: <span id="wicketsSRH">0%</span>
+  </div>
+</section>
+
+<!-- =================== RCB Squad =================== -->
+<section>
+  <h2>RCB Squad 2026</h2>
+  <div class="team-squad">
+    <div><img src="placeholder-player.png" alt="Virat Kohli"><p>Virat Kohli - Batter</p></div>
+    <div><img src="placeholder-player.png" alt="Rajat Patidar"><p>Rajat Patidar - Batter</p></div>
+    <div><img src="placeholder-player.png" alt="Phil Salt"><p>Phil Salt - Batter</p></div>
+    <div><img src="placeholder-player.png" alt="Tim David"><p>Tim David - All-Rounder</p></div>
+    <!-- Add remaining RCB players -->
+  </div>
+</section>
+
+<!-- =================== SRH Squad =================== -->
+<section>
+  <h2>SRH Squad 2026</h2>
+  <div class="team-squad">
+    <div><img src="placeholder-player.png" alt="Pat Cummins"><p>Pat Cummins - Captain / Bowler</p></div>
+    <div><img src="placeholder-player.png" alt="Travis Head"><p>Travis Head - Batter</p></div>
+    <div><img src="placeholder-player.png" alt="Ishan Kishan"><p>Ishan Kishan - Wicketkeeper / Batter</p></div>
+    <div><img src="placeholder-player.png" alt="Liam Livingstone"><p>Liam Livingstone - All-Rounder</p></div>
+    <!-- Add remaining SRH players -->
+  </div>
+</section>
+
+<!-- =================== IPL News =================== -->
+<section class="news">
+  <h2>Latest IPL News</h2>
+  <div class="news-item">
+    <p><strong>RCB announces final squad for IPL 2026</strong> - Placeholder news content goes here.</p>
+  </div>
+  <div class="news-item">
+    <p><strong>SRH new captain strategy revealed</strong> - Placeholder news content goes here.</p>
+  </div>
+  <!-- Add more news items -->
+</section>
+
+<!-- =================== Match Highlights =================== -->
+<section class="highlights">
+  <h2>Match Highlights</h2>
+  <div class="highlight-item">
+    <p><strong>Match 1:</strong> Placeholder for key highlights.</p>
+  </div>
+  <div class="highlight-item">
+    <p><strong>Top Performer:</strong> Placeholder for best player of match.</p>
+  </div>
+  <!-- Add more highlights -->
+</section>
+
+<!-- =================== Poll Scripts =================== -->
+<script>
+/* First Poll */
+let votes1 = { RCB: 0, SRH: 0 };
+function submitPoll1() {
+  const selected = document.querySelector('input[name="team"]:checked');
+  if(!selected){ alert("Select a team!"); return; }
+  votes1[selected.value]++; const total = votes1.RCB + votes1.SRH;
+  document.getElementById('rcbPercent').innerText = ((votes1.RCB/total)*100).toFixed(0)+"%";
+  document.getElementById('srhPercent').innerText = ((votes1.SRH/total)*100).toFixed(0)+"%";
+}
+
+/* Second Poll */
+let votes2 = { Yes:0, No:0 };
+function submitPoll2() {
+  const selected = document.querySelector('input[name="virat"]:checked');
+  if(!selected){ alert("Select an option!"); return; }
+  votes2[selected.value]++; const total = votes2.Yes + votes2.No;
+  document.getElementById('yesPercent').innerText = ((votes2.Yes/total)*100).toFixed(0)+"%";
+  document.getElementById('noPercent').innerText = ((votes2.No/total)*100).toFixed(0)+"%";
+}
+
+/* Extra Polls */
+let votes3 = { "RCB Player":0, "SRH Player":0 };
+function submitPoll3() {
+  const selected = document.querySelector('input[name="runs"]:checked');
+  if(!selected){ alert("Select a player!"); return; }
+  votes3[selected.value]++; const total = votes3["RCB Player"]+votes3["SRH Player"];
+  document.getElementById('runsRCB').innerText = ((votes3["RCB Player"]/total)*100).toFixed(0)+"%";
+  document.getElementById('runsSRH').innerText = ((votes3["SRH Player"]/total)*100).toFixed(0)+"%";
+}
+
+let votes4 = { "RCB Bowler":0, "SRH Bowler":0 };
+function submitPoll4() {
+  const selected = document.querySelector('input[name="wickets"]:checked');
+  if(!selected){ alert("Select a player!"); return; }
+  votes4[selected.value]++; const total = votes4["RCB Bowler"]+votes4["SRH Bowler"];
+  document.getElementById('wicketsRCB').innerText = ((votes4["RCB Bowler"]/total)*100).toFixed(0)+"%";
+  document.getElementById('wicketsSRH').innerText = ((votes4["SRH Bowler"]/total)*100).toFixed(0)+"%";
+}
+</script>
+
+</body>
+</html>
